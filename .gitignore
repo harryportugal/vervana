@@ -16,3 +16,9 @@
 # Dependências, caso o projeto passe a usar npm
 node_modules
 dist
+
+# Zips e temporários
+code text.zip
+code_text_extracted/
+.claude/
+.maestri/

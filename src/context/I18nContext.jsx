@@ -18,7 +18,7 @@ const dictionary = {
     award3: "Awarded by Webaward",
 
     // Stacked Cards Section
-    stacked_eyebrow: "ENGINEERS SELECTING ENGINEERS",
+    stacked_eyebrow: "Engineers selecting engineers",
     stacked_headline: "Exceptional candidates, hand-picked by engineers.",
     stacked_body: "Engineers who understand both code and people. The right match, guaranteed. We look beyond titles, keywords, and rehearsed answers to understand how someone thinks, communicates, and builds.",
 
@@ -55,7 +55,7 @@ const dictionary = {
     award3: "Reconhecido pelo Webaward",
 
     // Stacked Cards Section
-    stacked_eyebrow: "ENGENHEIROS SELECIONANDO ENGENHEIROS",
+    stacked_eyebrow: "Engenheiros selecionando engenheiros",
     stacked_headline: "Candidatos excepcionais, selecionados a dedo por engenheiros.",
     stacked_body: "Engenheiros que entendem tanto de código quanto de pessoas. O encaixe certo, garantido. Olhamos além de cargos, palavras-chave e respostas ensaiadas para entender como alguém pensa, se comunica e constrói.",
 

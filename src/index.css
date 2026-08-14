@@ -979,25 +979,36 @@ p {
 .stacked-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   margin-bottom: 24px;
+  align-self: flex-start;
+}
+
+:root[data-theme="dark"] .stacked-eyebrow {
+  background: #FFFFFF;
+  color: #101820;
 }
 
 .eyebrow-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #9AFF1C;
-  box-shadow: 0 0 12px rgba(154, 255, 28, 0.8);
+  box-shadow: 0 0 10px rgba(154, 255, 28, 0.9);
 }
 
 .eyebrow-text {
-  font-family: var(--vv-font-display, 'Space Grotesk', sans-serif);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--vv-text-secondary);
+  font-family: var(--vv-font-body, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #101820;
 }
 
 .stacked-headline {

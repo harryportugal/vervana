@@ -5,6 +5,7 @@ import { I18nProvider } from './context/I18nContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { TrustAwards } from './components/TrustAwards';
+import { StackedCardsSection } from './components/StackedCardsSection';
 import { VervanaLogo3D } from './components/VervanaLogo3D';
 
 export default function App() {
@@ -54,6 +55,7 @@ export default function App() {
           <main id="main">
             <Hero />
             <TrustAwards />
+            <StackedCardsSection />
           </main>
         </div>
       </I18nProvider>

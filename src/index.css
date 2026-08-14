@@ -930,3 +930,309 @@ p {
     max-width: 400px;
   }
 }
+
+/* ============================================================
+   SEÇÃO DE CARDS EMPILHÁVEIS (STACKED CARDS SECTION)
+   ============================================================ */
+.stacked-section {
+  position: relative;
+  width: 100%;
+  padding: 140px 0 180px;
+  background: var(--vv-bg);
+  z-index: 10;
+  overflow: visible;
+}
+
+.stacked-container {
+  max-width: var(--shell-max, 1540px);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 70px;
+  align-items: start;
+  position: relative;
+}
+
+/* Lado Esquerdo Fixado / Sticky */
+.stacked-left-column {
+  position: relative;
+  height: 100%;
+}
+
+.stacked-left-sticky {
+  position: sticky;
+  top: 130px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.stacked-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9AFF1C;
+  box-shadow: 0 0 12px rgba(154, 255, 28, 0.8);
+}
+
+.eyebrow-text {
+  font-family: var(--vv-font-display, 'Space Grotesk', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vv-text-secondary);
+}
+
+.stacked-headline {
+  font-family: var(--vv-font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(2.2rem, 3.8vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--vv-text);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.stacked-body-text {
+  font-family: var(--vv-font-body, 'Inter', sans-serif);
+  font-size: clamp(1.0rem, 1.15vw, 1.18rem);
+  line-height: 1.6;
+  color: var(--vv-text-secondary);
+  max-width: 520px;
+  text-align: left;
+}
+
+/* Escultura 3D de Divisão entre Colunas */
+.stacked-sculpture-divider {
+  position: absolute;
+  left: 48%;
+  top: 120px;
+  width: 100px;
+  height: 380px;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sculpture-cone-glow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(154, 255, 28, 0.25) 0%, rgba(154, 255, 28, 0) 70%);
+  filter: blur(25px);
+}
+
+.sculpture-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.25));
+}
+
+/* Lado Direito: Stacking Scroll Cards */
+.stacked-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  position: relative;
+}
+
+.stack-card {
+  position: sticky;
+  top: calc(120px + var(--card-index) * 28px);
+  z-index: calc(1 + var(--card-index));
+  width: 100%;
+  min-height: 520px;
+  background: linear-gradient(145deg, #0D1217 0%, #06080B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+
+.stack-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 32px 75px rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.stack-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 3;
+}
+
+.stack-card-title {
+  font-family: var(--vv-font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  line-height: 1.1;
+  max-width: 75%;
+}
+
+.stack-card-number {
+  font-family: var(--vv-font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(2.8rem, 4vw, 4.8rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+/* Fundo Visual 3D nos Cards */
+.stack-card-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.visual-ripple {
+  background: radial-gradient(circle at 70% 45%, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+}
+
+.visual-laptop-ripple {
+  position: absolute;
+  top: 25%;
+  right: -10%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ripple-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.r1 { width: 140px; height: 140px; }
+.r2 { width: 220px; height: 220px; }
+.r3 { width: 300px; height: 300px; }
+
+.visual-wave .visual-green-wave {
+  position: absolute;
+  top: 30%;
+  right: -15%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(154, 255, 28, 0.22) 0%, rgba(154, 255, 28, 0.04) 50%, transparent 75%);
+  filter: blur(40px);
+}
+
+.visual-crystal .visual-crystal-light {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(90, 200, 250, 0.18) 0%, rgba(90, 200, 250, 0.02) 55%, transparent 75%);
+  filter: blur(45px);
+}
+
+.visual-grid .visual-lime-matrix {
+  position: absolute;
+  bottom: 10%;
+  right: -10%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(154, 255, 28, 0.28) 0%, rgba(154, 255, 28, 0.05) 50%, transparent 75%);
+  filter: blur(40px);
+}
+
+/* Footer do Card */
+.stack-card-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.stack-card-description {
+  font-family: var(--vv-font-body, 'Inter', sans-serif);
+  font-size: clamp(0.92rem, 1.05vw, 1.08rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 92%;
+  text-align: left;
+}
+
+.stack-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stack-tag-pill {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0D1117;
+  font-family: var(--vv-font-body, 'Inter', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 50px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 200ms var(--ease-out), background 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  cursor: default;
+}
+
+.stack-tag-pill:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsividade Mobile & Tablet */
+@media (max-width: 1024px) {
+  .stacked-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .stacked-left-sticky {
+    position: relative;
+    top: 0;
+  }
+
+  .stacked-sculpture-divider {
+    display: none;
+  }
+
+  .stack-card {
+    min-height: 440px;
+    padding: 32px 28px;
+  }
+}
+

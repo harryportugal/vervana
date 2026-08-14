@@ -22,3 +22,5 @@ code text.zip
 code_text_extracted/
 .claude/
 .maestri/
+
+.vercel

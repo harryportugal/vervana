@@ -19,8 +19,8 @@ const dictionary = {
 
     // Stacked Cards Section
     stacked_eyebrow: "ENGINEERS SELECTING ENGINEERS",
-    stacked_headline: "Exceptional candidates, hand-picked by engineers who understand both code and people. The right match, guaranteed.",
-    stacked_body: "We look beyond titles, keywords, and rehearsed answers to understand how someone thinks, communicates, and builds.",
+    stacked_headline: "Exceptional candidates, hand-picked by engineers.",
+    stacked_body: "Engineers who understand both code and people. The right match, guaranteed. We look beyond titles, keywords, and rehearsed answers to understand how someone thinks, communicates, and builds.",
 
     card1_title: "PROBLEM SOLVING",
     card1_desc: "Rigorous technical evaluations conducted by staff-level engineers. We test deep architectural reasoning, algorithmic clarity, and real-world debugging under pressure.",
@@ -56,8 +56,8 @@ const dictionary = {
 
     // Stacked Cards Section
     stacked_eyebrow: "ENGENHEIROS SELECIONANDO ENGENHEIROS",
-    stacked_headline: "Candidatos excepcionais, selecionados a dedo por engenheiros que entendem de código e de pessoas. O encaixe certo, garantido.",
-    stacked_body: "Olhamos além de cargos, palavras-chave e respostas ensaiadas para entender como alguém pensa, se comunica e constrói.",
+    stacked_headline: "Candidatos excepcionais, selecionados a dedo por engenheiros.",
+    stacked_body: "Engenheiros que entendem tanto de código quanto de pessoas. O encaixe certo, garantido. Olhamos além de cargos, palavras-chave e respostas ensaiadas para entender como alguém pensa, se comunica e constrói.",
 
     card1_title: "SOLUÇÃO DE PROBLEMAS",
     card1_desc: "Avaliações técnicas rigorosas conduzidas por engenheiros sêniores. Testamos raciocínio arquitetural profundo, clareza algorítmica e resolução de bugs sob pressão.",

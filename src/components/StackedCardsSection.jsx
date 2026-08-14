@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '../context/I18nContext';
 import { Copy } from './ui/Copy';
 
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 export const StackedCardsSection = () => {
   const { t } = useI18n();
+  const sectionRef = useRef(null);
+  const cardsRef = useRef([]);
 
   const cardsData = [
     {
@@ -44,8 +52,40 @@ export const StackedCardsSection = () => {
     }
   ];
 
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    const cards = cardsRef.current.filter(Boolean);
+    if (cards.length === 0) return;
+
+    const ctx = gsap.context(() => {
+      // Animação de entrada dos cards ao scrollar com suavidade e stacking
+      cards.forEach((card, index) => {
+        if (index === 0) return; // O primeiro card já fica fixado no topo
+
+        gsap.fromTo(
+          card,
+          { y: 60, scale: 0.97 },
+          {
+            y: 0,
+            scale: 1,
+            ease: 'power1.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 85%',
+              end: 'top 45%',
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="stacked-section" id="engineers">
+    <section className="stacked-section" id="engineers" ref={sectionRef}>
       <div className="stacked-container">
         
         {/* LADO ESQUERDO: Pinned / Sticky Content */}
@@ -60,14 +100,14 @@ export const StackedCardsSection = () => {
               </div>
             </Copy>
 
-            {/* Headline Principal */}
+            {/* Headline Principal (Sem Caixa Alta, Menor, Alinhado à Esquerda) */}
             <Copy animateOnScroll={true} delay={0.15}>
               <h2 className="stacked-headline">
                 {t('stacked_headline')}
               </h2>
             </Copy>
 
-            {/* Descrição em parágrafo */}
+            {/* Descrição em parágrafo (Alinhado à Esquerda) */}
             <Copy animateOnScroll={true} delay={0.25}>
               <p className="stacked-body-text">
                 {t('stacked_body')}
@@ -77,7 +117,7 @@ export const StackedCardsSection = () => {
           </div>
         </div>
 
-        {/* ESCULTURA 3D DE TRANSIÇÃO ENTRE COLUNAS (Fidelidade ao protótipo) */}
+        {/* ESCULTURA 3D DE TRANSIÇÃO ENTRE COLUNAS */}
         <div className="stacked-sculpture-divider" aria-hidden="true">
           <div className="sculpture-cone-glow" />
           <svg className="sculpture-svg" viewBox="0 0 120 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -98,6 +138,7 @@ export const StackedCardsSection = () => {
           {cardsData.map((card, index) => (
             <div
               key={card.id}
+              ref={(el) => (cardsRef.current[index] = el)}
               className={`stack-card stack-card-${index + 1}`}
               style={{
                 '--card-index': index,

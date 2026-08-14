@@ -970,6 +970,12 @@ p {
   text-align: left;
 }
 
+.stacked-left-sticky .copy-text-wrapper {
+  align-items: flex-start !important;
+  text-align: left !important;
+  width: 100%;
+}
+
 .stacked-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -996,24 +1002,26 @@ p {
 
 .stacked-headline {
   font-family: var(--vv-font-display, 'Space Grotesk', sans-serif);
-  font-size: clamp(2.2rem, 3.8vw, 4.2rem);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.35rem, 2.1vw, 2.25rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   color: var(--vv-text);
   font-weight: 500;
-  text-transform: uppercase;
+  text-transform: none;
   margin-top: 0;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   text-align: left;
+  max-width: 530px;
 }
 
 .stacked-body-text {
   font-family: var(--vv-font-body, 'Inter', sans-serif);
-  font-size: clamp(1.0rem, 1.15vw, 1.18rem);
+  font-size: clamp(0.92rem, 1.0vw, 1.05rem);
   line-height: 1.6;
   color: var(--vv-text-secondary);
-  max-width: 520px;
+  max-width: 500px;
   text-align: left;
+  margin-top: 0;
 }
 
 /* Escultura 3D de Divisão entre Colunas */
